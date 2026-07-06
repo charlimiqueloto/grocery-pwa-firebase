@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grocery Together</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Collaborative PWA</p>
+        <h1>Grocery Together</h1>
+        <p class="subtitle">Create a shared grocery list, invite someone with a code, and shop together in real time.</p>
+      </div>
+      <div class="status-pill" id="connectionStatus">Offline ready</div>
+    </section>
+
+    <section class="auth-card" id="authSection">
+      <h2>Sign in</h2>
+      <p class="muted-text">Sign in to create or join a shared grocery list.</p>
+
+      <div class="auth-actions">
+        <button id="googleLoginBtn" class="primary-btn" type="button">Continue with Google</button>
+        <button id="appleLoginBtn" class="ghost" type="button">Continue with Apple</button>
+      </div>
+
+      <div class="divider"><span>or email</span></div>
+
+      <form id="emailAuthForm" class="email-form">
+        <input id="emailInput" type="email" autocomplete="email" placeholder="Email" required />
+        <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Password" minlength="6" required />
+        <div class="auth-actions two-buttons">
+          <button id="emailLoginBtn" class="primary-btn" type="submit">Login</button>
+          <button id="emailSignupBtn" class="ghost" type="button">Create account</button>
+        </div>
+      </form>
+
+      <p class="message" id="authMessage"></p>
+    </section>
+
+    <section class="workspace hidden" id="workspaceSection">
+      <div class="account-bar">
+        <div>
+          <strong id="userLabel">Signed in</strong>
+          <p id="activeListLabel">No list selected</p>
+        </div>
+        <button id="logoutBtn" class="ghost" type="button">Logout</button>
+      </div>
+
+      <section class="list-setup-card" id="listSetupSection">
+        <div class="setup-grid">
+          <div>
+            <h2>Create a list</h2>
+            <p class="muted-text">Create a new shared list and send the code to another person.</p>
+            <form id="createListForm" class="stack-form">
+              <input id="newListNameInput" type="text" placeholder="Example: Home groceries" maxlength="40" required />
+              <button class="primary-btn" type="submit">Create Grocery List</button>
+            </form>
+          </div>
+
+          <div>
+            <h2>Join Grocery List</h2>
+            <p class="muted-text">Enter the code shared with you.</p>
+            <form id="joinListForm" class="stack-form">
+              <input id="joinCodeInput" type="text" placeholder="Example: HOME-4821" maxlength="12" required />
+              <button class="ghost" type="submit">Join</button>
+            </form>
+          </div>
+        </div>
+        <p class="message" id="listMessage"></p>
+      </section>
+
+      <section class="add-card hidden" id="grocerySection">
+        <div class="share-box">
+          <div>
+            <span class="muted-text">Share code</span>
+            <strong id="shareCodeLabel">----</strong>
+          </div>
+          <button id="copyCodeBtn" class="ghost" type="button">Copy code</button>
+        </div>
+
+        <form id="addForm">
+          <label for="itemInput">Add item</label>
+          <div class="add-row">
+            <input id="itemInput" type="text" placeholder="Rice, beans, fish..." autocomplete="off" />
+            <button type="submit" class="primary-btn">Add</button>
+          </div>
+          <p id="message" class="message"></p>
+        </form>
+      </section>
+
+      <section class="list-card hidden" id="listCardSection">
+        <div class="section-header">
+          <h2>Shopping list</h2>
+          <button id="clearBtn" class="danger" type="button">Clear all</button>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">🛒</div>
+          <p>Your list is empty.</p>
+          <span>Add the first item to start.</span>
+        </div>
+
+        <div class="list-header" id="listHeader">
+          <span></span>
+          <span></span>
+          <span>Item</span>
+          <span class="header-qty">Qty</span>
+          <span class="header-price">Price</span>
+          <span class="header-subtotal">Subtotal</span>
+          <span></span>
+        </div>
+
+        <ul id="itemsList" class="items-list"></ul>
+
+        <div class="total-bar">
+          <span>Total</span>
+          <strong id="grandTotal">CAD 0.00</strong>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
