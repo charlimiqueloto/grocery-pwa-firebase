@@ -171,17 +171,31 @@ function render() {
     });
 
     const priceInput = li.querySelector('.price-input');
-    priceInput.addEventListener('input', (event) => {
-      const priceCents = moneyToCents(event.target.value);
-      event.target.value = centsToPriceInput(priceCents);
-      updateItem(item.id, { priceCents });
-    });
+
+priceInput.addEventListener('input', (event) => {
+  const priceCents = moneyToCents(event.target.value);
+
+  // Atualiza somente o texto mostrado no input
+  event.target.value = centsToPriceInput(priceCents);
+
+  // Aguarda o usuário parar de digitar antes de salvar
+  scheduleSave(item.id, { priceCents });
+});
 
     enableTouchDrag(li);
     itemsList.appendChild(li);
   }
 
   grandTotal.textContent = centsToInput(calculateGrandTotalCents());
+}
+const saveTimers = {};
+
+function scheduleSave(itemId, data) {
+  clearTimeout(saveTimers[itemId]);
+
+  saveTimers[itemId] = setTimeout(() => {
+    updateItem(itemId, data);
+  }, 500); // espera 500ms após parar de digitar
 }
 
 function startEditingName(li, item) {
